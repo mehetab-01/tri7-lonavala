@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light luxury palette */
+  --background: #faf7f2; /* warm ivory */
+  --foreground: #18130d; /* deep espresso */
+  --card: #ffffff;
+  --card-foreground: #18130d;
+  --popover: #ffffff;
+  --popover-foreground: #18130d;
+  --primary: #1a2e1a; /* deep forest */
+  --primary-foreground: #faf7f2;
+  --secondary: #f1ebe0; /* sand */
+  --secondary-foreground: #18130d;
+  --muted: #ede6d8;
+  --muted-foreground: #6b6358;
+  --accent: #c9a84c; /* warm ambient gold */
+  --accent-foreground: #18130d;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #e6dfd0;
+  --input: #e6dfd0;
+  --ring: #c9a84c;
+  --radius: 0.75rem;
+
+  --gold: #c9a84c;
+  --gold-soft: #e3c878;
+  --forest: #1a2e1a;
+  --forest-soft: #2d4a2d;
+  --ivory: #faf7f2;
+  --sand: #f1ebe0;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter Fallback', system-ui, sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display Fallback', Georgia, serif;
+  --font-mono: 'ui-monospace', 'SFMono-Regular', monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-forest: var(--forest);
+  --color-forest-soft: var(--forest-soft);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: var(--gold);
+    color: #18130d;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 9999px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Animated grain overlay */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Gold underline ghost input */
+.ghost-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px dashed var(--gold);
+  color: var(--forest);
+  font-family: var(--font-serif);
+  padding: 0 0.35em 0.1em;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+.ghost-input:hover,
+.ghost-input:focus {
+  border-bottom-style: solid;
+  color: var(--gold);
+}
+
+/* Pulse for CTA */
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.5), 0 10px 30px -10px rgba(201, 168, 76, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(201, 168, 76, 0), 0 10px 30px -10px rgba(201, 168, 76, 0.6);
+  }
+}
+.gold-pulse {
+  animation: goldPulse 2.4s ease-in-out infinite;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+/* Reveal mask */
+.mask-reveal {
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
